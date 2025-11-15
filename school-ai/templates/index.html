@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>학교 내 세균 위험도 예측 AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <h1>🧪 학교 내 세균 위험도 예측</h1>
+      <p class="subtitle">
+        우리 학교에서 실험했던 기준(high/mid/low)을 그대로 사용해<br/>
+        오늘의 환경 위험도를 추정해주는 학습용 AI 웹앱입니다.
+      </p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>오늘의 환경 입력하기 🐘</h2>
+
+        <form method="POST">
+          <label>장소 유형</label>
+          <select name="place_type" required>
+            <option value="화장실">화장실(공통)</option>
+            <option value="여자화장실">여자화장실</option>
+            <option value="남자화장실">남자화장실</option>
+            <option value="공용기기">공용기기(마우스, 키보드 등)</option>
+            <option value="출입문">출입문 손잡이</option>
+            <option value="복도">복도</option>
+            <option value="교실">교실</option>
+            <option value="교무실">교무실</option>
+            <option value="과학실">과학실</option>
+            <option value="보건실">보건실</option>
+            <option value="전자칠판버튼">전자칠판 전원 버튼</option>
+          </select>
+
+          <label>사람 왕래(people level)</label>
+          <select name="people_level" required>
+            <option value="low">low (사람 거의 안 다님)</option>
+            <option value="mid">mid (보통)</option>
+            <option value="high">high (항상 북적북적)</option>
+          </select>
+
+          <label>손 접촉 정도(touch level)</label>
+          <select name="touch_level" required>
+            <option value="low">low (거의 안 만짐)</option>
+            <option value="mid">mid (가끔 만짐)</option>
+            <option value="high">high (많이 만짐)</option>
+          </select>
+
+          <label>청결 상태(clean level)</label>
+          <select name="clean_level" required>
+            <option value="low">low (좀 더러운 편)</option>
+            <option value="mid">mid (보통)</option>
+            <option value="high">high (깨끗하게 관리)</option>
+          </select>
+
+          <label>습도 상태(humidity level)</label>
+          <select name="humidity_level" required>
+            <option value="low">low (건조함)</option>
+            <option value="mid">mid (보통)</option>
+            <option value="high">high (습한 편)</option>
+          </select>
+
+          <label>균 집락 수 (CFU, 대략값)</label>
+          <input type="number" name="colonies" min="0" max="2000" value="200" required />
+
+          <button type="submit" class="primary-btn">위험도 예측하기 💡</button>
+        </form>
+      </section>
+
+      <section class="card result-card">
+        <h2>예측 결과 🐉</h2>
+        {% if result_label %}
+          <p class="result-main">{{ result_label }}</p>
+          <p class="result-sub">모델 신뢰도: <strong>{{ probability }}</strong></p>
+          <p class="result-note">
+            이 결과는 <strong>Logistic Regression</strong> 기반 학습용 모델로,<br/>
+            실제 방역 기준을 대신하지 않고 “어디를 더 신경 쓰면 좋을지”를 알려주는 참고용 지표입니다.
+          </p>
+        {% else %}
+          <p class="result-main">입력 후 버튼을 눌러 주세요 ✨</p>
+          <p class="result-note">
+            예전에 했던 세균 배양 실험에서 얻은 패턴을 바탕으로,<br/>
+            AI가 비슷한 조건의 위험도를 추정해 줍니다.
+          </p>
+        {% endif %}
+      </section>
+
+      <p class="link-about">
+        ℹ️ 이 웹앱이 어떻게 만들어졌는지 궁금하다면?
+        <a href="{{ url_for('about') }}">프로젝트 소개 보기 →</a>
+      </p>
+    </main>
+  </div>
+</body>
+</html>
